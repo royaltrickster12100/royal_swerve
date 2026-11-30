@@ -154,8 +154,6 @@ public class RobotContainer {
     }
 
     public Command getAutonomousCommand() {
-        return new PathPlannerAuto("teste 12-11");
-        .beforeStarting(() -> System.out.println("=== AUTO INICIOU ==="))
-        .finallyDo(() -> System.out.println("=== AUTO TERMINOU ==="));
+        return new PathPlannerAuto("test12-11");
     }
 }
