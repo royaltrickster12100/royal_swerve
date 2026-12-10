@@ -10,8 +10,13 @@ import com.ctre.phoenix6.Utils;
 import com.ctre.phoenix6.swerve.SwerveDrivetrainConstants;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants;
 import com.ctre.phoenix6.swerve.SwerveRequest;
+import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.config.PIDConstants;
+import com.pathplanner.lib.config.RobotConfig;
+import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 
 import edu.wpi.first.math.Matrix;
+import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.numbers.N1;
@@ -27,12 +32,6 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants.VisionConstants;
 import frc.robot.LimelightHelpers;
 import frc.robot.generated.TunerConstants.TunerSwerveDrivetrain;
-
-
-import com.pathplanner.lib.auto.AutoBuilder;
-import com.pathplanner.lib.config.PIDConstants;
-import com.pathplanner.lib.config.RobotConfig;
-import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 
 /**
  * Class that extends the Phoenix 6 SwerveDrivetrain class and implements
@@ -283,7 +282,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
 
     private void updateVisionMegaTag2() {
         double yawDegrees = this.getPigeon2().getYaw().getValueAsDouble();
-        double angularVelocityRps = this.getPigeon2().getAngularVelocityZWorld().getValueAsDouble();
+        double angularVelocityRps = this.getPigeon2().getAngularVelocityZWorld().getValueAsDouble() * 360.0;
 
         // Alimenta o algoritmo MegaTag 2 com os dados de orientação e velocidade do Pigeon 2
         LimelightHelpers.SetRobotOrientation(
@@ -302,7 +301,8 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
             if (Math.abs(angularVelocityRps) < 360.0) { // Descarte se a velocidade angular for maior que 360°/s
                 this.addVisionMeasurement(
                     visionEstimate.pose,
-                    visionEstimate.timestampSeconds
+                    visionEstimate.timestampSeconds,
+                    VecBuilder.fill(0.7, 0.7, 9999999)
                 );
             }
         }
