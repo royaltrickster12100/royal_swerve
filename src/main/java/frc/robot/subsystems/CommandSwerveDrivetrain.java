@@ -278,6 +278,10 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
         SmartDashboard.putNumber("Robot X", currentPose.getX());
         SmartDashboard.putNumber("Robot Y", currentPose.getY());
         SmartDashboard.putNumber("Robot Heading", currentPose.getRotation().getDegrees());
+
+        SmartDashboard.putNumber("Odometria X", getState().Pose.getX()); 
+        SmartDashboard.putNumber("Odometria Y",  getState().Pose.getX());
+
     }
 
     private void updateVisionMegaTag2() {
