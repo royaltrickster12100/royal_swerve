@@ -104,7 +104,7 @@ public class RobotContainer {
                 double rot;
                 if (hasTarget) {
                     // Ganho proporcional (kP = 0.06). Multiplica o erro angular 'tx' para gerar rotação em rad/s
-                    rot = tx * 0.06;
+                    rot = -tx * 0.06;
                     // Limita a velocidade máxima de giro automático para segurança
                     rot = MathUtil.clamp(rot, -MaxAngularRate, MaxAngularRate);
                 } else {
